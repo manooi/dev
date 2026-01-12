@@ -3,17 +3,16 @@ require("mason-lspconfig").setup({
     ensure_installed = { "tailwindcss", "ts_ls", "yamlls", "html", "jsonls", "cssls", "clangd"},
 })
 
-local lspconfig = require("lspconfig")
 
-lspconfig.ts_ls.setup {
+vim.lsp.config("ts_ls", {
   on_attach = function(client, bufnr)
     client.server_capabilities.documentFormattingProvider = false
   end,
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   capabilities = require('cmp_nvim_lsp').default_capabilities()
-}
+})
 
-lspconfig.tailwindcss.setup({
+vim.lsp.config("tailwindcss", {
   filetypes = {
     "html",
     "css",
@@ -28,27 +27,27 @@ lspconfig.tailwindcss.setup({
   capabilities = require('cmp_nvim_lsp').default_capabilities()
 })
 
-lspconfig.cssls.setup({
+vim.lsp.config("cssls", {
   filetypes = { "css", "scss", "sass" },
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })
 
-lspconfig.html.setup({
+vim.lsp.config("html", {
   filetypes = { "html"},
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })
 
-lspconfig.jsonls.setup({
+vim.lsp.config("jsonls", {
   filetypes = { "json"},
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })
 
-lspconfig.yamlls.setup({
+vim.lsp.config("yamlls", {
   filetypes = { "yaml", "yml"},
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })
 
-lspconfig.clangd.setup({
+vim.lsp.config("clangd", {
   filetypes = { "c" },
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })

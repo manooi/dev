@@ -124,3 +124,4 @@ dirstack() {
 alias ds='dirstack'
 eval "$(atuin init zsh)"
 
+export PATH="$HOME/.local/bin:$PATH"

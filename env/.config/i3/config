@@ -212,3 +212,5 @@ bindsym Mod1+Escape exec rofi -modi "clipboard:greenclip print" -show clipboard
 # Take a screenshot with Flameshot
 bindsym Print exec "flameshot gui"
 #bindsym Print exec --no-startup-id maim -s | xclip -selection clipboard -t image/png
+
+for_window [class="(?i)Zoom|x"] floating enable
