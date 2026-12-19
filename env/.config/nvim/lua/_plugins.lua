@@ -1,44 +1,110 @@
-require('packer').startup(function(use)
-  use 'wbthomason/packer.nvim'
-  --use 'sainnhe/sonokai'
-  use 'nvim-tree/nvim-tree.lua'
-  use 'nvim-tree/nvim-web-devicons'
-  use 'Mofiqul/vscode.nvim'
+return {
+  -- File tree
+  {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      require("nvim-tree").setup({
+        sort = { sorter = "case_sensitive" },
+        view = { width = 30 },
+        renderer = { group_empty = true },
+        filters = { dotfiles = false },
+        update_focused_file = {
+          enable = true,
+          update_cwd = false,
+          ignore_list = {},
+        },
+      })
+    end,
+  },
 
-  use {
-    'junegunn/fzf',
-    run = function() vim.fn['fzf#install']() end
-  }
-  use 'junegunn/fzf.vim'
+  -- Colorscheme
+  {
+    "Mofiqul/vscode.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      vim.o.background = "dark"
+      local c = require("vscode.colors").get_colors()
+      require("vscode").setup({
+        transparent = true,
+        italic_comments = true,
+        underline_links = true,
+        disable_nvimtree_bg = true,
+        terminal_colors = true,
+        color_overrides = { vscLineNumber = "#FFFFFF" },
+        group_overrides = {
+          Cursor = { fg = c.vscDarkBlue, bg = c.vscLightGreen, bold = true },
+        },
+      })
+      vim.cmd.colorscheme("vscode")
+    end,
+  },
 
-  use {
-    "williamboman/mason.nvim",
-    "williamboman/mason-lspconfig.nvim",
-    "neovim/nvim-lspconfig",
-  }
+  -- Fuzzy finder
+  { "junegunn/fzf", build = function() vim.fn["fzf#install"]() end },
+  { "junegunn/fzf.vim" },
 
-  use {
-    'hrsh7th/nvim-cmp',
-    requires = {
-      'hrsh7th/cmp-nvim-lsp',
-      'L3MON4D3/LuaSnip',
-      'saadparwaiz1/cmp_luasnip',
-      'hrsh7th/cmp-buffer',
-      'hrsh7th/cmp-path',
-    }
-  }
+  -- LSP
+  { "williamboman/mason.nvim", config = true },
+  { "williamboman/mason-lspconfig.nvim", config = true },
+  { "neovim/nvim-lspconfig" },
 
-  use {
-    'preservim/nerdcommenter'
-  }
+  -- Autocompletion
+  {
+    "hrsh7th/nvim-cmp",
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+      "L3MON4D3/LuaSnip",
+      "saadparwaiz1/cmp_luasnip",
+      "hrsh7th/cmp-buffer",
+      "hrsh7th/cmp-path",
+    },
+    config = function()
+      local cmp = require("cmp")
+      cmp.setup({
+        snippet = {
+          expand = function(args)
+            require("luasnip").lsp_expand(args.body)
+          end,
+        },
+        mapping = cmp.mapping.preset.insert({
+          ["<Tab>"] = cmp.mapping.select_next_item(),
+          ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+          ["<CR>"] = cmp.mapping.confirm({ select = true }),
+        }),
+        sources = cmp.config.sources(
+          { { name = "nvim_lsp" }, { name = "luasnip" } },
+          { { name = "buffer" } }
+        ),
+      })
+    end,
+  },
 
-  use 'romgrk/barbar.nvim'
+  -- Commenter
+  { "preservim/nerdcommenter" },
 
+  -- Tab bar
+  {
+    "romgrk/barbar.nvim",
+    config = function()
+      require("barbar").setup({
+        sidebar_filetypes = { NvimTree = true },
+      })
+    end,
+  },
 
-  use {
-   'lewis6991/gitsigns.nvim',
-   requires = { 'nvim-lua/plenary.nvim' },
-  }
+  -- Git signs
+  {
+    "lewis6991/gitsigns.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = true,
+  },
 
-end)
-
+  -- Markdown preview
+  {
+    "iamcco/markdown-preview.nvim",
+    build = function() vim.fn["mkdp#util#install"]() end,
+    init = function() vim.g.mkdp_filetypes = { "markdown" } end,
+    ft = { "markdown" },
+  },
+}

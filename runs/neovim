@@ -1,14 +1,23 @@
 #!/usr/bin/env bash
 
-#sudo apt install neovim -y
+# macOS install via Homebrew
+if command -v brew &> /dev/null; then
+  echo "Installing Neovim via Homebrew..."
+  brew install neovim
+  exit $?
+fi
 
-# From source
-mkdir ~/personal
+# Linux fallback: from source
+mkdir -p ~/personal
 cd ~/personal
-git clone -b master --single-branch https://github.com/neovim/neovim.git
+if [ ! -d neovim ]; then
+  git clone -b master --single-branch https://github.com/neovim/neovim.git
+fi
 cd neovim
 
-sudo apt install cmake gettext lua5.1 liblua5.1-0-dev
+git pull --ff-only
+
+sudo apt install -y cmake gettext lua5.1 liblua5.1-0-dev
 make CMAKE_BUILD_TYPE=RelWithDebInfo
 sudo make install
 

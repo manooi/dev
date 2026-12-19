@@ -1,6 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-    ensure_installed = { "tailwindcss", "ts_ls", "yamlls", "html", "jsonls", "cssls", "clangd"},
+    ensure_installed = { "tailwindcss", "ts_ls", "yamlls", "html", "jsonls", "cssls", "clangd", "marksman"},
 })
 
 

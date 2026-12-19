@@ -20,8 +20,14 @@ vim.keymap.set('n', '<C-k>', ':cprev<cr>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>o', ':copen<cr>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>z', ':cclose<cr>', { noremap = true, silent = true })
 
--- Copy to system clipboard (doesn't work with Mac)
--- vim.keymap.set('n', '<leader>y', '"+y', { noremap = true, silent = true })
+-- Copy to system clipboard
+if vim.fn.has('macunix') == 1 then
+  vim.keymap.set({'n', 'v'}, '<leader>y', '"+y', { noremap = true, silent = true })
+  vim.keymap.set({'n', 'v'}, '<leader>p', '"+p', { noremap = true, silent = true })
+else
+  vim.keymap.set({'n', 'v'}, '<leader>y', '"+y', { noremap = true, silent = true })
+  vim.keymap.set({'n', 'v'}, '<leader>p', '"+p', { noremap = true, silent = true })
+end
 
 -- Move line up down like
 vim.keymap.set('v', 'J', ":m '>+1<cr>gv=gv", { noremap = true, silent = true })
@@ -43,4 +49,8 @@ vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = "Show diagn
 
 -- Grep
 vim.keymap.set('n', '<leader>f', ':RG<CR>', { noremap = true, silent = true })
+
+-- Markdown preview
+vim.keymap.set('n', '<leader>md', ':MarkdownPreview<CR>', { noremap = true, silent = true, desc = "Markdown preview" })
+vim.keymap.set('n', '<leader>mds', ':MarkdownPreviewStop<CR>', { noremap = true, silent = true, desc = "Markdown preview stop" })
 
