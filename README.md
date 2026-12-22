@@ -65,6 +65,19 @@ Inspired from https://github.com/ThePrimeagen/dev
 | `:MarkdownPreview` | Open live preview in browser |
 | `:MarkdownPreviewStop` | Close preview |
 
+### tmux (prefix: `C-b`)
+| Key | Action |
+|-----|--------|
+| `<prefix> n` | Previous window (swapped) |
+| `<prefix> p` | Next window (swapped) |
+| `<prefix> h/j/k/l` | Move to pane left/down/up/right |
+| `<prefix> H/J/K/L` | Resize pane (repeatable) |
+| `<prefix> \|` / `<prefix> -` | Split side-by-side / top-bottom (current folder) |
+| `<prefix> c` | New window (current folder) |
+| `<prefix> r` | Reload config |
+| Click window name | Jump to that window |
+| Click session name (top line) | Switch to that session |
+
 ## Installation
 
 See [AGENT.md](AGENT.md) for setup instructions across macOS and Linux.
