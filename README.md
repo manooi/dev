@@ -77,6 +77,10 @@ Inspired from https://github.com/ThePrimeagen/dev
 | `<prefix> r` | Reload config |
 | Click window name | Jump to that window |
 | Click session name (top line) | Switch to that session |
+| Click `+` on sessions line | New session (asks for name) |
+| Click `+` on windows line | New window (current folder) |
+| `<prefix> $` | Rename session |
+| `<prefix> ,` | Rename window |
 
 ## Installation
 
